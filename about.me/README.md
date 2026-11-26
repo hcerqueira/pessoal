@@ -1,6 +1,11 @@
-# https://hcerqueira.github.io/about.me/
+# about.me — Portfólio de Henrique Cerqueira
 
+> 🚧 Em reformulação (branch `reformulacao`): Infraestrutura · Linux, AD & Automação · Rumo a Cloud/DevOps.
 
+Stack planejada: Vite + React + TypeScript + SCSS. Deploy via GitHub Actions.
 
-Criando site de portfólio, uma breve apresentação.
-#Atualizando - 26-07-2024, anos depois..
+A versão antiga (template FreeHTML5, 2017) continua no histórico do Git:
+
+```bash
+git show main:about.me/index.html
+```

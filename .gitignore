@@ -3,3 +3,6 @@
 .directory
 Thumbs.db
 *.swp
+
+# Instruções locais do Claude Code (contêm dados pessoais, não publicar)
+CLAUDE.md

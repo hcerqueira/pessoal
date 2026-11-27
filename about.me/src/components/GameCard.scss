@@ -1,0 +1,209 @@
+// Carta de jogo que gira (flip 3D)
+// Tamanho fixo na proporção de carta colecionável (2,5 × 3,5)
+
+$card-w: 240px;
+$card-h: 336px;
+
+.game-cards {
+  position: relative; // referência para medir a posição das cartas
+  list-style: none;
+  margin: 0 auto; // "auto" nas laterais centraliza o bloco de cartas na seção
+  padding: 4px; // espaço para a moldura pixel (feita com sombra)
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.game-card {
+  // Cor da carta ("raridade"), mesma lógica das skills
+  --c: var(--accent);
+  width: $card-w;
+  height: $card-h;
+  perspective: 1000px; // profundidade do giro 3D
+  // Abertura do leque: cada carta sai com um pequeno atraso (efeito cascata)
+  transform-origin: 50% 100%; // gira pela base, como cartas na mão
+  transition: transform 1.3s cubic-bezier(0.2, 0.8, 0.2, 1); // duração da abertura
+  transition-delay: calc(var(--i, 0) * 120ms); // intervalo entre uma carta e a próxima
+
+  &--orange {
+    --c: var(--accent-warm);
+  }
+
+  &--purple {
+    --c: var(--accent-cool);
+  }
+
+  // O botão é a carta inteira; ele gira e leva as duas faces junto
+  &__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+
+    &--flipped {
+      transform: rotateY(180deg);
+    }
+
+    &:focus-visible {
+      outline: none; // o foco aparece na moldura das faces (abaixo)
+    }
+  }
+
+
+  // Faces: frente e verso ocupam o mesmo lugar; o verso começa virado
+  &__face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0.9rem;
+    box-sizing: border-box;
+    background: var(--surface);
+    backface-visibility: hidden; // esconde a face que está "de costas"
+    // Moldura pixel em 2 camadas: borda na cor da carta com cantos "vazados"
+    box-shadow:
+      0 -3px 0 0 var(--c),
+      0 3px 0 0 var(--c),
+      -3px 0 0 0 var(--c),
+      3px 0 0 0 var(--c);
+
+    &--back {
+      transform: rotateY(180deg);
+      gap: 0.75rem;
+    }
+  }
+
+  &__inner:focus-visible &__face {
+    outline: 2px solid var(--fg);
+    outline-offset: 6px;
+  }
+
+  // ── Frente ──
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__number {
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  // Arte: quadriculado sutil (como fundo de editor de pixel art) + ícone grande
+  &__art {
+    display: grid;
+    place-items: center;
+    height: 140px;
+    margin: 0.75rem 0;
+    background-color: var(--bg);
+    background-image: repeating-conic-gradient(
+      color-mix(in srgb, var(--c) 7%, transparent) 0% 25%,
+      transparent 0% 50%
+    );
+    background-size: 16px 16px;
+    border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  }
+
+  &__icon {
+    width: 72px; // 3× o tamanho nativo (24px): pixels continuam nítidos
+    height: 72px;
+    color: var(--c);
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c) 50%, transparent));
+  }
+
+  &__kind {
+    font-family: var(--font-label);
+    font-size: 0.68rem;
+    color: var(--c);
+  }
+
+  &__title {
+    margin-top: 0.3rem;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    color: var(--fg);
+  }
+
+  &__hint {
+    margin-top: auto; // gruda no rodapé da carta
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  // ── Verso ──
+  &__back-title {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    color: var(--c);
+  }
+
+  &__summary {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--fg);
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  &__tag {
+    padding: 0.05rem 0.45rem;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  &__status {
+    font-family: var(--font-label);
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+}
+
+// Estado "leque": cada carta vai para o centro com sua rotação (valores calculados no CardDeck)
+.game-cards--fan .game-card {
+  transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--rot, 0));
+}
+
+// Leve "levantada" no hover (só na frente, antes de virar)
+.game-card:hover .game-card__inner:not(.game-card__inner--flipped) {
+  transform: translateY(-4px);
+}
+
+// A área das cartas é mais larga que o texto: cabem 4 por linha
+.section > .game-cards {
+  max-width: min(100%, 1100px);
+}
+
+// Menos movimento: a carta troca de lado sem girar
+@media (prefers-reduced-motion: reduce) {
+  .game-card,
+  .game-card__inner {
+    transition: none;
+  }
+
+  .game-card:hover .game-card__inner:not(.game-card__inner--flipped) {
+    transform: none;
+  }
+}

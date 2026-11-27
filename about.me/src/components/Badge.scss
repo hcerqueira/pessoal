@@ -1,0 +1,23 @@
+// Selo: fundo tingido bem leve + texto na cor cheia (discreto, não "grita")
+
+.badge {
+  --c: var(--accent);
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  border-radius: 2px;
+  white-space: nowrap;
+
+  &--orange {
+    --c: var(--accent-warm);
+  }
+
+  &--purple {
+    --c: var(--accent-cool);
+  }
+}

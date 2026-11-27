@@ -42,32 +42,6 @@
   }
 }
 
-// Selos: fundo tingido bem leve + texto na cor cheia (discreto, não "grita")
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.badge {
-  --c: var(--accent);
-  padding: 0.2rem 0.6rem;
-  font-family: var(--font-label);
-  font-size: 0.75rem;
-  color: var(--c);
-  background: color-mix(in srgb, var(--c) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
-  border-radius: 2px;
-
-  &--orange {
-    --c: var(--accent-warm);
-  }
-
-  &--purple {
-    --c: var(--accent-cool);
-  }
-}
-
 // LEDs
 .leds {
   display: flex;
@@ -100,5 +74,25 @@
 
   &--off {
     background: var(--px-bay);
+  }
+}
+
+// Comparação de fontes do texto corrido
+.lab-body-font {
+  padding: 0.5rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+
+  p {
+    margin: 0.25rem 0;
+  }
+
+  // A legenda continua na fonte do site, para não confundir
+  .lab-block__caption {
+    font-family: var(--font-body);
+  }
+
+  &__strong {
+    font-weight: 600;
+    font-size: 1.1rem;
   }
 }

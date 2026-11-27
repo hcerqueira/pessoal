@@ -152,6 +152,12 @@ $pad-x: clamp(1.5rem, 5vw, 4rem);
   &__todo {
     color: var(--muted);
   }
+
+  // Frase de introdução abaixo do título da seção
+  &__intro {
+    margin: 0 auto 2rem;
+    color: var(--muted);
+  }
 }
 
 // Contatos da seção Contato: ícones centralizados na coluna

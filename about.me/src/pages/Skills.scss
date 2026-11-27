@@ -1,0 +1,103 @@
+// Seção Skills: painéis de inventário, um por nível de evidência
+
+.section > .skills {
+  max-width: min(100%, 860px);
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: left;
+
+  &__intro {
+    color: var(--muted);
+  }
+
+  // Cada painel tem a cor do seu nível em --c
+  &__panel {
+    --c: var(--accent);
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--c);
+    border-radius: 4px;
+
+    &--orange {
+      --c: var(--accent-warm);
+    }
+
+    &--purple {
+      --c: var(--accent-cool);
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  &__hint {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  &__count {
+    margin-left: auto;
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    color: var(--c);
+  }
+
+  &__slots {
+    list-style: none;
+    margin: 0;
+    padding: 2px; // espaço para a moldura pixel (feita com sombra) não ser cortada
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 0.75rem;
+  }
+
+  // Slot com moldura pixel: 4 sombras de 2px (cima, baixo, esquerda, direita)
+  // deixam os cantos "vazados", como uma borda desenhada pixel a pixel
+  &__slot {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    background: var(--bg);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.82rem;
+    box-shadow:
+      0 -2px 0 0 var(--border),
+      0 2px 0 0 var(--border),
+      -2px 0 0 0 var(--border),
+      2px 0 0 0 var(--border);
+    transition: box-shadow 0.15s;
+
+    &:hover {
+      box-shadow:
+        0 -2px 0 0 var(--c),
+        0 2px 0 0 var(--c),
+        -2px 0 0 0 var(--c),
+        2px 0 0 0 var(--c);
+    }
+  }
+
+  // LED quadradinho na cor do nível
+  &__led {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    background: var(--c);
+    box-shadow: 0 0 4px var(--c);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills__slot {
+    transition: none;
+  }
+}

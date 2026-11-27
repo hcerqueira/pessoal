@@ -1,0 +1,110 @@
+// Seção Experiência
+
+.section > .xp {
+  max-width: min(100%, 760px);
+}
+
+.xp {
+  text-align: left; // listas e timeline leem melhor alinhadas à esquerda
+
+  &__subtitle {
+    margin: 2.5rem 0 0.75rem;
+    font-size: 1.2rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0 2.5rem;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      display: flex;
+      flex-direction: column;
+      padding: 0.4rem 0;
+    }
+  }
+
+  &__period {
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    color: var(--accent-cool);
+  }
+
+  &__muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+}
+
+// Timeline vertical: linha à esquerda (o "trilho") e um LED por item
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  border-left: 2px solid var(--border);
+
+  &__item {
+    position: relative;
+    padding: 0 0 1.75rem;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  // LED sobre o trilho
+  &__led {
+    position: absolute;
+    left: calc(-1.5rem - 6px); // centraliza o LED (10px) sobre a linha (2px)
+    top: 0.35rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 1px;
+    background: var(--led-off);
+  }
+
+  &__item--current &__led {
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+    animation: led-blink 1.6s steps(2, jump-none) infinite; // mesma animação do LED da sidebar
+  }
+
+  &__period {
+    margin: 0;
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  &__item--current &__period {
+    color: var(--accent);
+  }
+
+  &__role {
+    margin: 0.15rem 0 0;
+    font-size: 1.15rem;
+  }
+
+  &__org {
+    margin: 0;
+    color: var(--accent-cool);
+    font-size: 0.9rem;
+  }
+
+  &__desc {
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline__item--current .timeline__led {
+    animation: none;
+  }
+}

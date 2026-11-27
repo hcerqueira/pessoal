@@ -9,7 +9,7 @@ const NOW = [
 ]
 
 // Prévia dos case studies (por enquanto todos levam à seção Projetos)
-const PROJECTS = ['migracao-dc-2012r2-2022/', 'trust-ad-entre-florestas/', 'backup-3-2-1-systemd/', 'tcc-ansible-vs-manual/']
+const PROJECTS = ['tcc-ansible-vs-manual/', 'migracao-dc-2012r2-2022/', 'trust-ad-entre-florestas/', 'backup-3-2-1-systemd/']
 
 // Sobre em formato de sessão de terminal: resumo + "atalhos" para o resto do site
 function Sobre() {

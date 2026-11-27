@@ -1,0 +1,133 @@
+// Estilos globais.
+// As cores ficam em variáveis CSS (--nome) para o tema claro/escuro do pedaço 3.
+
+// Tema escuro (padrão)
+:root {
+  color-scheme: dark; // barras de rolagem e campos nativos também ficam escuros
+  --bg: #0f1115;
+  --surface: #161a20;
+  --fg: #e6e6e6;
+  --muted: #9aa0a6;
+  --border: #2a2f37;
+  --hover: #1e232b;
+  --accent: #3ddc84; // verde "LED ligado"
+  --led-off: #3a3f47;
+}
+
+// Tema claro: só troca os valores das variáveis
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f6f3;
+  --surface: #ecece8;
+  --fg: #1a1d21;
+  --muted: #5c6168; // contraste ~6:1 sobre o fundo (WCAG AA pede 4,5:1)
+  --border: #d6d6d0;
+  --hover: #e4e4df;
+  --accent: #15803d; // verde mais escuro: o verde neon some no fundo claro
+  --led-off: #c4c4bd;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+// Grade principal: sidebar fixa à esquerda + conteúdo à direita
+.layout {
+  display: grid;
+  grid-template-columns: auto 1fr; // sidebar só com a largura dos ícones
+  min-height: 100vh;
+}
+
+.content {
+  padding: 3rem clamp(1.5rem, 5vw, 4rem);
+  max-width: 72ch; // limita a largura do texto para facilitar a leitura
+
+  a {
+    color: var(--accent);
+  }
+}
+
+// Páginas internas (molde do componente Page)
+.page {
+  h1 {
+    margin-top: 0;
+  }
+
+  &__todo {
+    color: var(--muted);
+  }
+}
+
+// Tela principal (Início)
+.hero {
+  min-height: calc(100vh - 6rem); // ocupa a tela e centraliza na vertical
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  &__nick {
+    margin: 0;
+    font-family: ui-monospace, monospace; // cara de terminal/usuário de servidor
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    line-height: 1.1;
+
+    &::after {
+      content: '_'; // cursor de terminal
+      color: var(--accent);
+      animation: cursor-blink 1s steps(2, jump-none) infinite;
+    }
+  }
+
+  &__name {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  &__tagline {
+    margin: 1.5rem 0 0;
+    font-size: 1.15rem;
+  }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__nick::after {
+    animation: none;
+  }
+}
+
+// Escondido até receber foco pelo teclado
+.skip-link {
+  position: absolute;
+  left: -9999px;
+
+  &:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    padding: 0.5rem 1rem;
+    background: var(--accent);
+    color: #000;
+  }
+}
+
+// Celular: sidebar em cima, conteúdo embaixo
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .content {
+    padding: 1.5rem;
+  }
+}

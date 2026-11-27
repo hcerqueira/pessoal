@@ -1,0 +1,160 @@
+// Sidebar em formato de rack: cada item é uma "unidade" (U1, U2...) com ícone e LED.
+// O nome da seção aparece ao lado ao passar o mouse (ou focar com Tab).
+
+.sidebar {
+  position: sticky; // fica fixa enquanto o conteúdo rola
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center; // centraliza o rack na vertical
+  justify-content: center;
+  padding: 1rem 0.75rem;
+  background: var(--bg); // mesma cor do conteúdo: sidebar "flutua" na página
+  box-sizing: border-box;
+}
+
+.rack {
+  &__units {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem; // espaço entre as unidades, no lugar das linhas divisórias
+  }
+
+  &__unit {
+    position: relative; // referência para posicionar o nome (tooltip)
+    display: grid;
+    grid-template-columns: 1.25rem 24px 8px;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.6rem;
+    border-radius: 2px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--hover);
+      color: var(--fg);
+    }
+
+    // Contorno visível para quem navega pelo teclado (Tab)
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    &--active {
+      background: var(--hover);
+      color: var(--fg);
+    }
+  }
+
+  &__u {
+    font-family: ui-monospace, monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  &__icon {
+    width: 24px; // tamanho nativo dos pixelarticons: pixels ficam nítidos
+    height: 24px;
+  }
+
+  &__led {
+    width: 8px;
+    height: 8px;
+    border-radius: 1px; // quadradinho: cara de LED/pixel
+    background: var(--led-off);
+  }
+
+  &__unit--active &__led {
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+    animation: led-blink 1.6s steps(2, jump-none) infinite;
+  }
+
+  // Nome da seção: escondido, aparece à direita do rack no hover/foco
+  &__label {
+    position: absolute;
+    left: calc(100% + 0.9rem);
+    top: 50%;
+    translate: -4px -50%;
+    padding: 0.25rem 0.6rem;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s, translate 0.15s;
+    z-index: 5;
+  }
+
+  &__unit:hover &__label,
+  &__unit:focus-visible &__label {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+}
+
+@keyframes led-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+// Quem pediu "reduzir movimento" no sistema não vê LED piscando nem deslizamento
+@media (prefers-reduced-motion: reduce) {
+  .rack__unit--active .rack__led {
+    animation: none;
+  }
+
+  .rack__label {
+    transition: none;
+  }
+}
+
+// Celular: a sidebar vira uma barra no topo, só com ícones
+@media (max-width: 768px) {
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 0.5rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rack {
+    overflow-x: auto;
+
+    &__units {
+      flex-direction: row;
+    }
+
+    &__unit {
+      grid-template-columns: 24px;
+      justify-items: center;
+      gap: 0.25rem;
+    }
+
+    &__u {
+      display: none;
+    }
+
+    // No celular não há "passar o mouse": o nome fica só para leitores de tela
+    &__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      padding: 0;
+    }
+  }
+}

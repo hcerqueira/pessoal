@@ -1,10 +1,10 @@
-import Page from '../components/Page'
+import Section from '../components/Section'
 
 function Projetos() {
   return (
-    <Page title="Projetos">
-      <p className="page__todo">🚧 Vai aqui: lista de case studies em cards, com capa pixel e selo de status.</p>
-    </Page>
+    <Section id="projetos" title="Projetos">
+      <p className="section__todo">🚧 Vai aqui: lista de case studies em cards, com capa pixel e selo de status.</p>
+    </Section>
   )
 }
 

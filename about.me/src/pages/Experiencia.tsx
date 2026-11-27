@@ -1,10 +1,10 @@
-import Page from '../components/Page'
+import Section from '../components/Section'
 
 function Experiencia() {
   return (
-    <Page title="Experiência">
-      <p className="page__todo">🚧 Vai aqui: timeline enxuta, de 2018 até hoje.</p>
-    </Page>
+    <Section id="experiencia" title="Experiência">
+      <p className="section__todo">🚧 Vai aqui: timeline enxuta, de 2018 até hoje.</p>
+    </Section>
   )
 }
 

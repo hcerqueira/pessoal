@@ -1,0 +1,134 @@
+// Cena do rack: tamanho em múltiplos inteiros da grade (46 × 48) para os pixels ficarem iguais
+
+.rack-sprite {
+  display: block;
+  width: 276px; // 6 × 46
+  height: 288px; // 6 × 48
+}
+
+// ── Braço do técnico: 2 quadros alternando ──
+// O quadro B começa escondido. Sem animação (menos movimento), fica só o quadro A.
+.tech-arm--b {
+  opacity: 0;
+}
+
+.tech-arm--a {
+  animation: arm-a 1.6s steps(1, end) infinite;
+}
+
+.tech-arm--b {
+  animation: arm-b 1.6s steps(1, end) infinite;
+}
+
+@keyframes arm-a {
+  0% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0;
+  }
+}
+
+@keyframes arm-b {
+  0% {
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+}
+
+// ── Cores dos LEDs (com um leve brilho) ──
+.rack-led--green {
+  fill: var(--px-led-green);
+  filter: drop-shadow(0 0 2px var(--px-led-green));
+}
+
+.rack-led--orange {
+  fill: var(--px-led-orange);
+  filter: drop-shadow(0 0 2px var(--px-led-orange));
+}
+
+.rack-led--purple {
+  fill: var(--px-led-purple);
+  filter: drop-shadow(0 0 3px var(--px-led-purple));
+}
+
+// ── Animações ──
+// steps(): troca "seca", sem degradê, como um LED de verdade (liga/desliga)
+.rack-led--power {
+  animation: led-power 4s steps(1, end) infinite;
+}
+
+.rack-led--activity {
+  animation: led-activity 1.4s steps(1, end) infinite;
+}
+
+.rack-led--pulse {
+  animation: led-pulse 3.2s steps(4, end) infinite;
+}
+
+@keyframes led-power {
+  // aceso quase o tempo todo, com uma piscada rápida de vez em quando
+  0%,
+  100% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.3;
+  }
+  96% {
+    opacity: 1;
+  }
+}
+
+@keyframes led-activity {
+  // padrão irregular: parece leitura/escrita de disco
+  0% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0.2;
+  }
+  20% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0.2;
+  }
+  44% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 0.2;
+  }
+  82% {
+    opacity: 1;
+  }
+}
+
+@keyframes led-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+// Quem pediu "reduzir movimento": LEDs acesos e parados
+@media (prefers-reduced-motion: reduce) {
+  .rack-led,
+  .tech-arm {
+    animation: none;
+  }
+}
+
+// Celular: sprite menor (4 × a grade)
+@media (max-width: 768px) {
+  .rack-sprite {
+    width: 184px; // 4 × 46
+    height: 192px;
+  }
+}

@@ -26,7 +26,7 @@
   &__unit {
     position: relative; // referência para posicionar o nome (tooltip)
     display: grid;
-    grid-template-columns: 1.25rem 24px 8px;
+    grid-template-columns: 24px 8px; // ícone + LED
     align-items: center;
     gap: 0.5rem;
     padding: 0.6rem 0.6rem;
@@ -51,12 +51,6 @@
       background: var(--hover);
       color: var(--fg);
     }
-  }
-
-  &__u {
-    font-family: ui-monospace, monospace;
-    font-size: 0.7rem;
-    color: var(--muted);
   }
 
   &__icon {
@@ -86,8 +80,8 @@
     padding: 0.25rem 0.6rem;
     background: var(--fg);
     color: var(--bg);
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-family: var(--font-label);
+    font-size: 0.8rem;
     white-space: nowrap;
     border-radius: 2px;
     opacity: 0;
@@ -123,7 +117,8 @@
 // Celular: a sidebar vira uma barra no topo, só com ícones
 @media (max-width: 768px) {
   .sidebar {
-    position: static;
+    position: sticky; // a barra acompanha a rolagem no topo
+    z-index: 10;
     height: auto;
     padding: 0.5rem;
     border-right: none;
@@ -141,10 +136,6 @@
       grid-template-columns: 24px;
       justify-items: center;
       gap: 0.25rem;
-    }
-
-    &__u {
-      display: none;
     }
 
     // No celular não há "passar o mouse": o nome fica só para leitores de tela

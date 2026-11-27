@@ -1,6 +1,13 @@
 // Estilos globais.
 // As cores ficam em variáveis CSS (--nome) para o tema claro/escuro do pedaço 3.
 
+// Tipografia: pixel só nos títulos e rótulos; texto corrido em sans-serif legível
+:root {
+  --font-body: system-ui, sans-serif;
+  --font-title: 'Pixelify Sans', var(--font-body); // nick e títulos
+  --font-label: 'Silkscreen', ui-monospace, monospace; // rótulos pequenos (U1, selos)
+}
+
 // Tema escuro (padrão)
 :root {
   color-scheme: dark; // barras de rolagem e campos nativos também ficam escuros
@@ -10,7 +17,9 @@
   --muted: #9aa0a6;
   --border: #2a2f37;
   --hover: #1e232b;
-  --accent: #3ddc84; // verde "LED ligado"
+  --accent: #3ddc84; // verde: destaque principal · "em produção"
+  --accent-warm: #f59e4c; // laranja: "prática (lab/TCC)"
+  --accent-cool: #b48cff; // roxo: "estudando"
   --led-off: #3a3f47;
 }
 
@@ -24,15 +33,48 @@
   --border: #d6d6d0;
   --hover: #e4e4df;
   --accent: #15803d; // verde mais escuro: o verde neon some no fundo claro
+  --accent-warm: #c2410c; // contraste 4,8:1
+  --accent-cool: #7c3aed; // contraste 5,3:1
   --led-off: #c4c4bd;
+}
+
+// Paleta dos sprites: igual nos dois temas.
+// O rack é um objeto de metal escuro, então os LEDs neon ficam bem em qualquer fundo.
+:root {
+  --px-bay: #14161c; // baias/frestas (quase preto)
+  --px-metal-dark: #2b303b;
+  --px-metal: #444b5a;
+  --px-metal-light: #6b7488;
+  --px-highlight: #a9b3c7; // brilho nas bordas
+  --px-led-green: #3ddc84;
+  --px-led-orange: #f59e4c;
+  --px-led-purple: #b48cff;
+  // Técnico ao lado do rack
+  --px-skin: #7b4a2c; // pele negra
+  --px-skin-shade: #5a3420;
+  --px-hair: #1c1512; // black power
+  --px-hair-light: #3a2d26; // fios mais claros: dão volume e não deixam o cabelo sumir no fundo escuro
+  --px-shirt: #7650d0; // roxo
+  --px-shirt-shade: #573a9e;
+  --px-pants: #2f3a55; // jeans escuro
+  --px-pants-shade: #232b40;
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.6;
+}
+
+// Títulos em Pixelify Sans
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  font-weight: 600; // no 700 o "e" fechava e parecia um "c"
+  line-height: 1.2;
 }
 
 // Grade principal: sidebar fixa à esquerda + conteúdo à direita
@@ -42,17 +84,69 @@ body {
   min-height: 100vh;
 }
 
+// Rolagem suave ao clicar nos ícones (desligada para quem pede menos movimento)
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+// Área de conteúdo: ocupa toda a largura (as ondas vão de ponta a ponta).
+// O espaçamento lateral e a largura máxima ficam em cada seção.
+$pad-x: clamp(1.5rem, 5vw, 4rem);
+
 .content {
-  padding: 3rem clamp(1.5rem, 5vw, 4rem);
-  max-width: 72ch; // limita a largura do texto para facilitar a leitura
+  min-width: 0;
 
   a {
     color: var(--accent);
   }
 }
 
-// Páginas internas (molde do componente Page)
+.hero,
+.section,
 .page {
+  padding-inline: $pad-x;
+  box-sizing: border-box;
+
+  // Largura limitada para facilitar a leitura
+  > * {
+    max-width: 72ch;
+  }
+}
+
+// Seções (menos o Início): coluna e textos centralizados
+.section > * {
+  margin-inline: auto;
+}
+
+.section {
+  text-align: center;
+}
+
+// Seções da página única
+.section {
+  min-height: 60vh; // provisório: dá a sensação de "passar" pelas seções enquanto não há conteúdo
+  padding-block: 4rem;
+
+  h2 {
+    margin-top: 0;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+  }
+
+  &__todo {
+    color: var(--muted);
+  }
+}
+
+// Páginas avulsas (/lab, 404)
+.page {
+  padding-block: 3rem;
+
   h1 {
     margin-top: 0;
   }
@@ -62,16 +156,23 @@ body {
   }
 }
 
-// Tela principal (Início)
+// Tela principal (Início): ocupa a tela inteira, conteúdo no canto esquerdo
 .hero {
-  min-height: calc(100vh - 6rem); // ocupa a tela e centraliza na vertical
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start; // tudo alinhado à esquerda
+  padding-block: 3rem;
+
+  .rack-sprite {
+    margin-bottom: 2rem;
+  }
 
   &__nick {
     margin: 0;
-    font-family: ui-monospace, monospace; // cara de terminal/usuário de servidor
+    font-family: var(--font-title);
+    font-weight: 600;
     font-size: clamp(2.5rem, 8vw, 4.5rem);
     line-height: 1.1;
 
@@ -91,6 +192,31 @@ body {
   &__tagline {
     margin: 1.5rem 0 0;
     font-size: 1.15rem;
+  }
+
+  // Provisório: mostra onde a info vai entrar
+  &__info {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 36rem;
+    box-sizing: border-box;
+    border: 1px dashed var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+}
+
+// Separadores coloridos da headline
+.dot {
+  font-weight: 700;
+
+  &--green {
+    color: var(--accent);
+  }
+
+  &--orange {
+    color: var(--accent-warm);
   }
 }
 
@@ -121,13 +247,18 @@ body {
   }
 }
 
-// Celular: sidebar em cima, conteúdo embaixo
+// Celular: barra de navegação em cima, conteúdo embaixo
 @media (max-width: 768px) {
   .layout {
     grid-template-columns: 1fr;
   }
 
-  .content {
-    padding: 1.5rem;
+  .hero {
+    min-height: calc(100svh - 56px); // tela menos a barra do topo
+  }
+
+  // Ao pular para uma seção, o título não fica escondido atrás da barra do topo
+  .section {
+    scroll-margin-top: 56px;
   }
 }

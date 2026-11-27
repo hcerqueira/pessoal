@@ -1,10 +1,10 @@
-import Page from '../components/Page'
+import Section from '../components/Section'
 
 function Escrita() {
   return (
-    <Page title="Escrita">
-      <p className="page__todo">🚧 Vai aqui: ADRs (registros de decisão de arquitetura), runbooks (roteiros de operação) e posts.</p>
-    </Page>
+    <Section id="escrita" title="Escrita">
+      <p className="section__todo">🚧 Vai aqui: ADRs (registros de decisão de arquitetura), runbooks (roteiros de operação) e posts.</p>
+    </Section>
   )
 }
 

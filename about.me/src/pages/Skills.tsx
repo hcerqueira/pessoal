@@ -1,10 +1,10 @@
-import Page from '../components/Page'
+import Section from '../components/Section'
 
 function Skills() {
   return (
-    <Page title="Skills">
-      <p className="page__todo">🚧 Vai aqui: skills agrupadas por nível de evidência (em produção, prática, estudando), estilo inventário de RPG.</p>
-    </Page>
+    <Section id="skills" title="Skills">
+      <p className="section__todo">🚧 Vai aqui: skills agrupadas por nível de evidência (em produção, prática, estudando), estilo inventário de RPG.</p>
+    </Section>
   )
 }
 

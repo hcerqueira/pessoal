@@ -143,6 +143,11 @@ $pad-x: clamp(1.5rem, 5vw, 4rem);
   }
 }
 
+// Contatos da seção Contato: ícones centralizados na coluna
+.contact-box .contact-list {
+  justify-content: center;
+}
+
 // Páginas avulsas (/lab, 404)
 .page {
   padding-block: 3rem;
@@ -194,16 +199,23 @@ $pad-x: clamp(1.5rem, 5vw, 4rem);
     font-size: 1.15rem;
   }
 
-  // Provisório: mostra onde a info vai entrar
+  // Contatos (ícones soltos, sem caixa). Margem negativa: alinha o ícone com o texto acima
   &__info {
-    margin-top: 2rem;
-    padding: 1.5rem;
-    width: 100%;
-    max-width: 36rem;
-    box-sizing: border-box;
-    border: 1px dashed var(--border);
-    border-radius: 2px;
-    color: var(--muted);
+    margin: 1.25rem 0 0 -8px;
+  }
+
+  // Variante centralizada (layout escolhido)
+  &--center {
+    align-items: center;
+    text-align: center;
+
+    .hero__info {
+      margin-left: 0;
+    }
+
+    .contact-list {
+      justify-content: center;
+    }
   }
 }
 
@@ -230,6 +242,16 @@ $pad-x: clamp(1.5rem, 5vw, 4rem);
   .hero__nick::after {
     animation: none;
   }
+}
+
+// Texto só para leitores de tela (invisível na tela, mas lido em voz)
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 // Escondido até receber foco pelo teclado

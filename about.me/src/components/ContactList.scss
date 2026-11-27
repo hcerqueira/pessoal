@@ -1,0 +1,69 @@
+// Contatos: ícones lado a lado, no mesmo estilo dos itens da sidebar
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+
+  &__item {
+    position: relative; // referência para o balão
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 2px;
+    color: var(--muted);
+    transition: background 0.15s, color 0.15s;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--hover);
+      color: var(--accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+  }
+
+  &__icon {
+    width: 24px; // tamanho nativo dos pixelarticons
+    height: 24px;
+  }
+
+  // Balão com o dado: aparece embaixo do ícone (mesmo visual do nome na sidebar)
+  &__tip {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    translate: 0 -4px;
+    padding: 0.25rem 0.6rem;
+    background: var(--fg);
+    color: var(--bg);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    border-radius: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s, translate 0.15s;
+    z-index: 5;
+  }
+
+  &__item:hover &__tip,
+  &__item:focus-visible &__tip {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-list__item,
+  .contact-list__tip {
+    transition: none;
+  }
+}

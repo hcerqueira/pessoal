@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
+import ContactList from '../components/ContactList'
 import RackSprite from '../components/RackSprite'
 import Contato from './Contato'
 import Escrita from './Escrita'
@@ -25,7 +26,8 @@ function Home() {
 
   return (
     <>
-      <section id="inicio" className="hero" aria-label="Início">
+      {/* hero--center: layout escolhido (centralizado). Sem essa classe, o Início fica no canto esquerdo */}
+      <section id="inicio" className="hero hero--center" aria-label="Início">
         <RackSprite />
         <h1 className="hero__nick">hcerqueira</h1>
         <p className="hero__name">Henrique Cerqueira</p>
@@ -34,8 +36,10 @@ function Home() {
           Infra <span className="dot dot--green" aria-hidden="true">·</span> Linux{' '}
           <span className="dot dot--orange" aria-hidden="true">·</span> Automação
         </p>
-        {/* Espaço reservado: botões, status, destaques... (a decidir) */}
-        <div className="hero__info">🚧 Espaço para info</div>
+        {/* Contatos: só ícones; o dado aparece ao passar o mouse */}
+        <div className="hero__info">
+          <ContactList />
+        </div>
       </section>
 
       <Sobre />

@@ -1,10 +1,5 @@
 // Janela de terminal
 
-// As seções limitam o conteúdo a 72ch; o terminal ganha uma largura maior
-.section > .terminal {
-  max-width: min(100%, 960px);
-}
-
 .terminal {
   position: relative; // referência para as scanlines
   text-align: left; // texto de terminal é sempre alinhado à esquerda

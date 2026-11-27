@@ -1,103 +1,263 @@
-// Seção Skills: painéis de inventário, um por nível de evidência
+// Seção Skills: árvore de habilidades em 3 ramos (on-prem → automação → cloud/devops)
 
-.section > .skills {
-  max-width: min(100%, 860px);
-}
-
-.skills {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+.skill-tree {
   text-align: left;
 
-  &__intro {
-    color: var(--muted);
+  &__branches {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem; // espaço onde ficam os "conectores" entre os ramos
+    align-items: start;
+  }
+}
+
+// ── Ramo ─────────────────────────────────────────────────────
+.skill-branch {
+  --c: var(--accent);
+  position: relative;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--c);
+  border-radius: 4px;
+
+  &--orange {
+    --c: var(--accent-warm);
   }
 
-  // Cada painel tem a cor do seu nível em --c
-  &__panel {
-    --c: var(--accent);
-    padding: 1.25rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--c);
-    border-radius: 4px;
+  &--purple {
+    --c: var(--accent-cool);
+  }
 
-    &--orange {
-      --c: var(--accent-warm);
-    }
+  // Conector até o próximo ramo: linha pixelada + seta
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 1.6rem;
+    left: 100%;
+    width: 3rem;
+    height: 4px;
+    // tracejado em "pixels": 6px de cor, 4px de vazio
+    background: repeating-linear-gradient(to right, var(--c) 0 6px, transparent 6px 10px);
+  }
 
-    &--purple {
-      --c: var(--accent-cool);
-    }
+  &:not(:last-child)::before {
+    content: '▶';
+    position: absolute;
+    top: 1.6rem;
+    left: calc(100% + 3rem - 0.9rem);
+    translate: 0 -40%;
+    font-size: 0.8rem;
+    line-height: 1;
+    color: var(--c);
   }
 
   &__head {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
   }
 
-  &__hint {
-    color: var(--muted);
-    font-size: 0.85rem;
+  &__title {
+    margin: 0;
+    font-size: 1.15rem;
   }
 
-  &__count {
-    margin-left: auto;
-    font-family: var(--font-label);
-    font-size: 0.75rem;
+  &__nodes {
+    list-style: none;
+    margin: 0;
+    padding: 2px; // espaço para a moldura pixel (sombra) não ser cortada
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
+
+// ── Nó (botão) ───────────────────────────────────────────────
+.skill-node {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.45rem 0.7rem;
+  border: none;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+  // Moldura pixel: 4 sombras de 2px deixam os cantos "vazados"
+  box-shadow:
+    0 -2px 0 0 var(--border),
+    0 2px 0 0 var(--border),
+    -2px 0 0 0 var(--border),
+    2px 0 0 0 var(--border);
+  transition: box-shadow 0.15s, background 0.15s;
+
+  &:hover,
+  &--selected {
+    background: var(--hover);
+    box-shadow:
+      0 -2px 0 0 var(--c),
+      0 2px 0 0 var(--c),
+      -2px 0 0 0 var(--c),
+      2px 0 0 0 var(--c);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 4px;
+  }
+
+  // Marcador: quadrado cheio (desbloqueado) ou meio cheio (em progresso)
+  &__mark {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    background: var(--c);
+    box-shadow: 0 0 5px var(--c);
+  }
+
+  .skill-branch--progress &__mark {
+    background: linear-gradient(to right, var(--c) 50%, transparent 50%);
+    box-shadow: inset 0 0 0 1px var(--c);
+  }
+
+  &__lock {
+    flex: none;
+    width: 24px; // tamanho nativo do ícone: pixels nítidos
+    height: 24px;
+    margin: -7px -7px -7px -7px; // ocupa o mesmo espaço do marcador de 10px
     color: var(--c);
   }
 
-  &__slots {
-    list-style: none;
-    margin: 0;
-    padding: 2px; // espaço para a moldura pixel (feita com sombra) não ser cortada
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-    gap: 0.75rem;
+  // Ramo bloqueado: texto um pouco apagado (mas com contraste suficiente)
+  .skill-branch--locked & {
+    color: var(--muted);
   }
 
-  // Slot com moldura pixel: 4 sombras de 2px (cima, baixo, esquerda, direita)
-  // deixam os cantos "vazados", como uma borda desenhada pixel a pixel
-  &__slot {
+  .skill-branch--locked &--selected,
+  .skill-branch--locked &:hover {
+    color: var(--fg);
+  }
+}
+
+// ── Painel de detalhes ("inspect") ───────────────────────────
+.skill-detail {
+  --c: var(--accent);
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--c);
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.88rem;
+
+  &--orange {
+    --c: var(--accent-warm);
+  }
+
+  &--purple {
+    --c: var(--accent-cool);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  &__prompt {
+    color: var(--c);
+    font-size: 0.78rem;
+  }
+
+  &__name {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.55rem 0.75rem;
-    background: var(--bg);
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 0.82rem;
-    box-shadow:
-      0 -2px 0 0 var(--border),
-      0 2px 0 0 var(--border),
-      -2px 0 0 0 var(--border),
-      2px 0 0 0 var(--border);
-    transition: box-shadow 0.15s;
+    margin: 0.35rem 0 !important;
+    font-weight: 700;
+    font-size: 1rem;
+  }
 
-    &:hover {
-      box-shadow:
-        0 -2px 0 0 var(--c),
-        0 2px 0 0 var(--c),
-        -2px 0 0 0 var(--c),
-        2px 0 0 0 var(--c);
+  &__evidence {
+    color: var(--muted);
+  }
+
+  &__label {
+    color: var(--fg);
+  }
+}
+
+// ── Legenda ──────────────────────────────────────────────────
+.skill-legend {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  &__mark {
+    width: 10px;
+    height: 10px;
+
+    &--unlocked {
+      background: var(--accent);
+    }
+
+    &--progress {
+      background: linear-gradient(to right, var(--accent-warm) 50%, transparent 50%);
+      box-shadow: inset 0 0 0 1px var(--accent-warm);
     }
   }
 
-  // LED quadradinho na cor do nível
-  &__led {
-    flex: none;
-    width: 6px;
-    height: 6px;
-    background: var(--c);
-    box-shadow: 0 0 4px var(--c);
+  &__lock {
+    width: 24px;
+    height: 24px;
+    margin: -7px;
+    color: var(--accent-cool);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skills__slot {
+  .skill-node {
     transition: none;
+  }
+}
+
+// Celular/tablet: ramos empilhados, conectores na vertical
+@media (max-width: 900px) {
+  .skill-tree__branches {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .skill-branch:not(:last-child)::after {
+    top: 100%;
+    left: 50%;
+    width: 4px;
+    height: 2.5rem;
+    translate: -50% 0;
+    background: repeating-linear-gradient(to bottom, var(--c) 0 6px, transparent 6px 10px);
+  }
+
+  .skill-branch:not(:last-child)::before {
+    content: '▼';
+    top: calc(100% + 2.5rem - 0.9rem);
+    left: 50%;
+    translate: -50% 0;
   }
 }

@@ -191,11 +191,6 @@ $card-h: 336px;
   transform: translateY(-4px);
 }
 
-// A área das cartas é mais larga que o texto: cabem 4 por linha
-.section > .game-cards {
-  max-width: min(100%, 1100px);
-}
-
 // Menos movimento: a carta troca de lado sem girar
 @media (prefers-reduced-motion: reduce) {
   .game-card,

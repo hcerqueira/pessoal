@@ -131,8 +131,20 @@ $pad-x: clamp(1.5rem, 5vw, 4rem);
 }
 
 // Seções (menos o Início): coluna e textos centralizados
+// Largura única do conteúdo: igual em todas as seções (cabem 4 cartas de projeto por linha).
+// Para mudar a largura do site inteiro, mexa só em --content-w.
+:root {
+  --content-w: 1040px;
+}
+
 .section > * {
   margin-inline: auto;
+  max-width: min(100%, var(--content-w));
+}
+
+// Parágrafos soltos (introduções) ficam mais estreitos: linhas longas cansam a leitura
+.section > p {
+  max-width: 72ch;
 }
 
 .section {

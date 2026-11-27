@@ -1,10 +1,15 @@
-// Botão de tema: fixo no canto superior direito
+// Barra de botões fixa no canto superior direito
 
-.theme-toggle {
+.toolbar {
   position: fixed;
   top: 1rem;
   right: 1rem;
   z-index: 20;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.tool-btn {
   display: grid;
   place-items: center;
   width: 40px;
@@ -32,10 +37,27 @@
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+
+  // Ligado (modo pixel ativo): ícone verde
+  &--on,
+  &--on:hover {
+    color: var(--accent);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-toggle {
+  .tool-btn {
     transition: none;
+  }
+}
+
+// Celular: a barra de navegação fica no topo, então os botões vão para baixo à direita
+@media (max-width: 768px) {
+  .toolbar {
+    top: auto;
+    bottom: 1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
   }
 }

@@ -5,8 +5,8 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Henrique Cerqueira · Infraestrutura</title>
-    <!-- Aplica o tema ANTES do React carregar, para não "piscar" a cor errada.
-         Ordem: escolha salva > tema do sistema > escuro. -->
+    <!-- Aplica tema e modo ANTES do React carregar, para não "piscar" o visual errado.
+         Tema: escolha salva > tema do sistema > escuro. Modo: escolha salva > pixel. -->
     <script>
       (function () {
         var theme
@@ -15,6 +15,10 @@
           theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
         }
         document.documentElement.dataset.theme = theme
+
+        var mode
+        try { mode = localStorage.getItem('mode') } catch (e) {}
+        document.documentElement.dataset.mode = mode === 'minimal' ? 'minimal' : 'pixel'
       })()
     </script>
   </head>

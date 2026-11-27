@@ -1,6 +1,6 @@
 import { Route, Routes, useLocation } from 'react-router'
 import Sidebar from './components/Sidebar'
-import ThemeToggle from './components/ThemeToggle'
+import Toolbar from './components/Toolbar'
 import Home from './pages/Home'
 import Lab from './pages/Lab'
 import NotFound from './pages/NotFound'
@@ -21,7 +21,7 @@ function App() {
       </a>
 
       <Sidebar active={active} />
-      <ThemeToggle />
+      <Toolbar />
 
       <main id="conteudo" className="content">
         <Routes>

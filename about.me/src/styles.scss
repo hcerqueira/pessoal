@@ -8,6 +8,17 @@
   --font-label: 'Silkscreen', ui-monospace, monospace; // rótulos pequenos (U1, selos)
 }
 
+// Modo minimalista: desliga a camada pixel art (fontes normais, sem a cena do rack).
+// Ícones, cores e LEDs continuam. Ligado/desligado pelo botão do controle (Toolbar).
+:root[data-mode='minimal'] {
+  --font-title: var(--font-body);
+  --font-label: var(--font-body);
+
+  .rack-sprite {
+    display: none;
+  }
+}
+
 // Tema escuro (padrão)
 :root {
   color-scheme: dark; // barras de rolagem e campos nativos também ficam escuros

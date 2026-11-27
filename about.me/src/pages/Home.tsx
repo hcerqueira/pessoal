@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
+import Avatar from '../components/Avatar'
 import ContactList from '../components/ContactList'
 import RackSprite from '../components/RackSprite'
 import Contato from './Contato'
@@ -28,7 +29,11 @@ function Home() {
     <>
       {/* hero--center: layout escolhido (centralizado). Sem essa classe, o Início fica no canto esquerdo */}
       <section id="inicio" className="hero hero--center" aria-label="Início">
-        <RackSprite />
+        {/* Foto e cena do rack lado a lado */}
+        <div className="hero__visual">
+          <Avatar />
+          <RackSprite />
+        </div>
         <h1 className="hero__nick">hcerqueira</h1>
         <p className="hero__name">Henrique Cerqueira</p>
         <p className="hero__tagline">

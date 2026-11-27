@@ -48,8 +48,8 @@ function Experiencia() {
           </div>
         </div>
 
-        {/* Certificações: cards com espaço para o badge oficial */}
-        <h3 className="xp__subtitle">Certificações</h3>
+        {/* Certificações e emblemas: cards com espaço para o badge oficial */}
+        <h3 className="xp__subtitle">Certificações e emblemas</h3>
         <ul className="certs">
           {CERTIFICATIONS.map((c) => (
             <CertCard key={c.name} cert={c} />

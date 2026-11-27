@@ -199,7 +199,13 @@ $pad-x: clamp(1.5rem, 5vw, 4rem);
   align-items: flex-start; // tudo alinhado à esquerda
   padding-block: 3rem;
 
-  .rack-sprite {
+  // Foto + cena do rack, lado a lado
+  &__visual {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
     margin-bottom: 2rem;
   }
 

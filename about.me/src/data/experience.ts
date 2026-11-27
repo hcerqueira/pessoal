@@ -60,6 +60,9 @@ export const CERTIFICATIONS: Certification[] = [
   { name: 'NSE 1 · Network Security Associate', issuer: 'Fortinet' },
   { name: 'NSE 2 · Network Security Associate', issuer: 'Fortinet' },
   { name: 'NSE 3 · Network Security Associate', issuer: 'Fortinet' },
+  // Emblemas (badges de curso) da Cisco Networking Academy
+  { name: 'Introdução à Cibersegurança', issuer: 'Cisco Networking Academy' },
+  { name: 'Introdução à IoT e à Transformação Digital', issuer: 'Cisco Networking Academy' },
 ]
 
 export const LANGUAGES = ['Português: nativo', 'Inglês: intermediário (leitura técnica)']

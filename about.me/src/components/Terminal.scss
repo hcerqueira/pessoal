@@ -1,0 +1,222 @@
+// Janela de terminal
+
+// As seções limitam o conteúdo a 72ch; o terminal ganha uma largura maior
+.section > .terminal {
+  max-width: min(100%, 960px);
+}
+
+.terminal {
+  position: relative; // referência para as scanlines
+  text-align: left; // texto de terminal é sempre alinhado à esquerda
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.92rem;
+  line-height: 1.7;
+
+  // Scanlines: linhas finas de monitor CRT (só no modo pixel; bem sutis)
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      color-mix(in srgb, var(--fg) 4%, transparent) 2px,
+      color-mix(in srgb, var(--fg) 4%, transparent) 3px
+    );
+  }
+
+  // Barra de título
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--hover);
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 1px; // quadradinho: cara de pixel
+
+    &--green {
+      background: var(--accent);
+    }
+
+    &--orange {
+      background: var(--accent-warm);
+    }
+
+    &--purple {
+      background: var(--accent-cool);
+    }
+  }
+
+  &__title {
+    flex: 1;
+    text-align: center;
+    margin-right: 3rem; // compensa os 3 quadradinhos: título fica no centro da barra
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  &__body {
+    padding: 1.25rem 2rem 1.5rem;
+  }
+
+  &__login {
+    margin: 0 0 1rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    opacity: 0.8;
+  }
+
+  // Linha de comando
+  &__cmd {
+    margin: 0;
+    color: var(--fg);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  &__user {
+    color: var(--accent);
+  }
+
+  &__path {
+    color: var(--accent-cool);
+  }
+
+  &__sep {
+    color: var(--muted);
+  }
+
+  // Saída do comando
+  &__out {
+    margin: 0.25rem 0 1.25rem;
+    color: var(--muted);
+
+    p {
+      margin: 0 0 0.75rem;
+    }
+
+    strong {
+      color: var(--fg);
+    }
+  }
+
+  &__comment {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  // Lista com marcador roxo (ex.: ls ~/agora)
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li::before {
+      content: '› ';
+      color: var(--accent-cool);
+      font-weight: 700;
+    }
+  }
+
+  // Resultado de "ls": itens lado a lado, clicáveis
+  &__ls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+  }
+
+  &__entry {
+    text-decoration: none;
+    border-bottom: 1px dashed transparent;
+
+    &--dir {
+      color: var(--accent-cool);
+      font-weight: 700;
+    }
+
+    &--file {
+      color: var(--fg);
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-bottom-color: currentColor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  }
+
+  // Barra de status estilo tmux
+  &__status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.2rem 0.75rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  &__status-right {
+    margin-left: auto;
+  }
+
+  // Cursor do prompt final
+  &__cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    vertical-align: text-bottom;
+    background: var(--accent);
+    animation: terminal-blink 1s steps(2, jump-none) infinite;
+  }
+}
+
+// Modo minimalista: sem scanlines
+:root[data-mode='minimal'] .terminal::after {
+  display: none;
+}
+
+@keyframes terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal__cursor {
+    animation: none;
+  }
+}
+
+// Celular: menos respiro interno e fonte um pouco menor, para sobrar espaço para o texto
+@media (max-width: 768px) {
+  .terminal {
+    font-size: 0.82rem;
+
+    &__body {
+      padding: 1rem;
+    }
+
+    &__title {
+      margin-right: 0;
+    }
+  }
+}

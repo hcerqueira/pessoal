@@ -5,7 +5,8 @@
 
 export type SkillState = 'unlocked' | 'progress' | 'locked'
 
-export type Skill = { name: string; evidence: string }
+// state (opcional): estado próprio da skill, diferente do ramo (ex.: Azure desbloqueado dentro de Cloud)
+export type Skill = { name: string; evidence: string; state?: SkillState }
 
 export type SkillBranch = {
   state: SkillState
@@ -60,7 +61,7 @@ export const SKILL_TREE: SkillBranch[] = [
     color: 'purple',
     skills: [
       { name: 'Terraform', evidence: 'Em estudo: infraestrutura como código.' },
-      { name: 'Azure', evidence: 'Em estudo. Plano: estender o Active Directory para o Azure.' },
+      { name: 'Azure', evidence: 'Primeira skill de cloud desbloqueada: DC réplica rodando no Azure, ligado à rede local por VPN site-to-site.', state: 'unlocked' },
       { name: 'Docker', evidence: 'Em estudo: containers.' },
       { name: 'Kubernetes', evidence: 'Em estudo: orquestração de containers.' },
       { name: 'GCP', evidence: 'Em estudo.' },

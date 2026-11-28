@@ -34,6 +34,11 @@ $card-h: 336px;
     --c: var(--accent-cool);
   }
 
+  // Carta ESPECIAL (projetos pessoais): dourada, com brilho holográfico
+  &--gold {
+    --c: var(--accent-gold);
+  }
+
   // O botão é a carta inteira; ele gira e leva as duas faces junto
   &__inner {
     position: relative;
@@ -190,6 +195,34 @@ $card-h: 336px;
   }
 }
 
+// ── Brilho holográfico da carta especial ──
+// Uma faixa de luz diagonal fica parada num canto e atravessa a frente da carta no hover.
+.game-card--gold .game-card__face--front {
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      color-mix(in srgb, var(--c) 22%, transparent) 45%,
+      color-mix(in srgb, #fff 18%, transparent) 50%,
+      color-mix(in srgb, var(--c) 22%, transparent) 55%,
+      transparent 70%
+    );
+    background-size: 250% 100%;
+    background-position: 100% 0; // parado no canto
+    transition: background-position 0.9s ease;
+  }
+}
+
+.game-card--gold:hover .game-card__face--front::after {
+  background-position: 0 0; // atravessa a carta
+}
+
 // Estado "leque": cada carta vai para o centro com sua rotação (valores calculados no CardDeck)
 .game-cards--fan .game-card {
   transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--rot, 0));
@@ -203,7 +236,8 @@ $card-h: 336px;
 // Menos movimento: a carta troca de lado sem girar
 @media (prefers-reduced-motion: reduce) {
   .game-card,
-  .game-card__inner {
+  .game-card__inner,
+  .game-card--gold .game-card__face--front::after {
     transition: none;
   }
 

@@ -1,8 +1,8 @@
 import { Route, Routes, useLocation } from 'react-router'
 import Sidebar from './components/Sidebar'
 import Toolbar from './components/Toolbar'
+import UnderConstruction from './components/UnderConstruction'
 import Home from './pages/Home'
-import Lab from './pages/Lab'
 import NotFound from './pages/NotFound'
 import { SECTION_IDS } from './sections'
 import { useScrollSpy } from './useScrollSpy'
@@ -20,6 +20,9 @@ function App() {
         Pular para o conteúdo
       </a>
 
+      {/* Faixa "em obra" (remover quando o site estiver pronto) */}
+      <UnderConstruction />
+
       <Sidebar active={active} />
       <Toolbar />
 
@@ -27,8 +30,6 @@ function App() {
         <Routes>
           {/* Página única com todas as seções */}
           <Route path="/" element={<Home />} />
-          {/* Temporária: laboratório visual. Remover antes de publicar */}
-          <Route path="/lab" element={<Lab />} />
           {/* Futuro: <Route path="/projetos/:slug" element={<CaseStudy />} /> */}
           <Route path="*" element={<NotFound />} />
         </Routes>

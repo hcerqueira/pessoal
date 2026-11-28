@@ -52,7 +52,9 @@ function Skills() {
   const skill = skillOf(selected)
   const branch = branchOf(selected)
   const color = branch?.color ?? 'soft'
-  const stateText = branch ? STATE_TEXT[branch.state] : 'interpessoal'
+  // Estado do nó: o da própria skill, se tiver; senão, o do ramo
+  const nodeState = skill.state ?? branch?.state
+  const stateText = nodeState ? STATE_TEXT[nodeState] : 'interpessoal'
 
   // Botão de um nó (usado na árvore e na faixa de interpessoais).
   // Função comum, e não componente: assim o React não recria os botões a cada troca
@@ -60,22 +62,23 @@ function Skills() {
   const renderNode = (pick: Pick, b: SkillBranch | null) => {
     const isSelected = same(selected, pick)
     const s = skillOf(pick)
+    const state = s.state ?? b?.state // estado próprio da skill tem prioridade
     return (
       <button
         type="button"
-        className={`skill-node${isSelected ? ' skill-node--selected' : ''}`}
+        className={`skill-node${isSelected ? ' skill-node--selected' : ''}${s.state ? ` skill-node--${s.state}` : ''}`}
         onClick={() => choose(pick)}
         // aria-pressed: indica o nó escolhido; aria-controls: aponta para o painel de detalhes
         aria-pressed={isSelected}
         aria-controls="skill-detail"
       >
-        {b?.state === 'locked' ? (
+        {state === 'locked' ? (
           <Lock className="skill-node__lock" aria-hidden="true" />
         ) : (
           <span className="skill-node__mark" aria-hidden="true" />
         )}
         <span className="skill-node__name">{s.name}</span>
-        <span className="visually-hidden"> ({b ? STATE_TEXT[b.state] : 'interpessoal'})</span>
+        <span className="visually-hidden"> ({state ? STATE_TEXT[state] : 'interpessoal'})</span>
       </button>
     )
   }

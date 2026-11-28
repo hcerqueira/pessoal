@@ -1,0 +1,91 @@
+# Publica o repositório "pessoal" no GitHub Pages:
+#   /pessoal/about.me/        → portfólio novo (Vite, precisa de build)
+#   /pessoal/lista-de-compra/ → PWA estático (copiado como está)
+#   /pessoal/                 → redireciona para o portfólio
+#
+# Pré-requisito (uma vez só): GitHub → Settings → Pages → Source: "GitHub Actions".
+
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main] # cada push no main publica
+  workflow_dispatch: # permite rodar na mão pela aba Actions
+
+# Permissões mínimas: ler o código, publicar no Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Só um deploy por vez; um novo push não cancela o que já está publicando
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # 1) Varredura de segredos: se achar algo, nada é publicado
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # histórico completo, para varrer todos os commits
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # 2) Build do portfólio + montagem do site
+  build:
+    needs: gitleaks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26 # mesma versão usada localmente (via nvm)
+          cache: npm
+          cache-dependency-path: about.me/package-lock.json
+
+      - name: Instalar dependências e gerar o portfólio
+        working-directory: about.me
+        run: |
+          npm ci          # instala exatamente o que está no package-lock.json
+          npm run build   # tsc + vite build → about.me/dist
+
+      - name: Montar o site
+        run: |
+          mkdir -p _site
+          cp -r about.me/dist _site/about.me
+          cp -r lista-de-compra _site/lista-de-compra
+          # 404 do site inteiro: o próprio portfólio mostra a página "não encontrada"
+          cp about.me/dist/404.html _site/404.html
+          # Raiz (/pessoal/) redireciona para o portfólio
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="pt-BR">
+            <head>
+              <meta charset="utf-8" />
+              <meta http-equiv="refresh" content="0; url=about.me/" />
+              <title>Henrique Cerqueira</title>
+            </head>
+            <body><a href="about.me/">Ir para o portfólio</a></body>
+          </html>
+          HTML
+          touch _site/.nojekyll   # serve os arquivos como estão (sem Jekyll)
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  # 3) Publicação
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

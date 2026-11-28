@@ -18,7 +18,7 @@ function Sidebar({ active }: SidebarProps) {
             const Icon = section.icon
             return (
               <li key={section.id}>
-                {/* Link para a âncora na página principal. Funciona também vindo de outra página (/lab, 404) */}
+                {/* Link para a âncora na página principal. Funciona também vindo de outra página (ex.: 404) */}
                 <Link
                   to={{ pathname: '/', hash: `#${section.id}` }}
                   className={`rack__unit${isActive ? ' rack__unit--active' : ''}`}

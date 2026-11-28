@@ -139,6 +139,11 @@
     color: var(--muted);
   }
 
+  // Skill desbloqueada dentro de um ramo bloqueado (ex.: Azure): aparece acesa
+  .skill-branch--locked &--unlocked {
+    color: var(--fg);
+  }
+
   .skill-branch--locked &--selected,
   .skill-branch--locked &:hover {
     color: var(--fg);

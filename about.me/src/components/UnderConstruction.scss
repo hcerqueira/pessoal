@@ -1,0 +1,41 @@
+// Faixa "em obra": discreta, listrada em laranja como fita de obra
+
+.under-construction {
+  grid-column: 1 / -1; // ocupa a largura toda do layout (acima da sidebar e do conteúdo)
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.45rem 7rem 0.45rem 1rem; // espaço à direita para os botões de tema/modo
+  font-size: 0.85rem;
+  color: var(--fg);
+  background: color-mix(in srgb, var(--accent-warm) 12%, var(--bg));
+  // Fita de obra: listras diagonais finas só na borda de baixo
+  border-bottom: 3px solid transparent;
+  border-image: repeating-linear-gradient(
+      45deg,
+      var(--accent-warm) 0 8px,
+      transparent 8px 16px
+    )
+    1;
+
+  strong {
+    color: var(--accent-warm);
+  }
+
+  &__icon {
+    flex: none;
+    width: 24px; // tamanho nativo: pixels nítidos
+    height: 24px;
+    color: var(--accent-warm);
+  }
+}
+
+// Celular: os botões ficam embaixo, então a faixa não precisa de espaço à direita
+@media (max-width: 768px) {
+  .under-construction {
+    padding-right: 1rem;
+    font-size: 0.8rem;
+  }
+}

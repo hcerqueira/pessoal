@@ -31,6 +31,7 @@
   --accent: #3ddc84; // verde: destaque principal · "em produção"
   --accent-warm: #f59e4c; // laranja: "prática (lab/TCC)"
   --accent-cool: #b48cff; // roxo: "estudando"
+  --accent-gold: #f2c94c; // dourado: projetos pessoais (cartas especiais)
   --led-off: #3a3f47;
 }
 
@@ -46,6 +47,7 @@
   --accent: #15803d; // verde mais escuro: o verde neon some no fundo claro
   --accent-warm: #c2410c; // contraste 4,8:1
   --accent-cool: #7c3aed; // contraste 5,3:1
+  --accent-gold: #92400e; // dourado escuro: 6,0:1 sobre a carta
   --led-off: #c4c4bd;
 }
 
@@ -153,7 +155,6 @@ $pad-x: clamp(1.5rem, 5vw, 4rem);
 
 // Seções da página única
 .section {
-  min-height: 60vh; // provisório: dá a sensação de "passar" pelas seções enquanto não há conteúdo
   padding-block: 4rem;
 
   h2 {
@@ -220,7 +221,7 @@ $pad-x: clamp(1.5rem, 5vw, 4rem);
   }
 }
 
-// Páginas avulsas (/lab, 404)
+// Páginas avulsas (404)
 .page {
   padding-block: 3rem;
 

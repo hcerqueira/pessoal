@@ -5,6 +5,9 @@ import { BrowserRouter } from 'react-router'
 // Só o subconjunto "latin": já cobre os acentos do português.
 import '@fontsource/pixelify-sans/latin-600.css'
 import '@fontsource/silkscreen/latin-400.css'
+// Texto corrido: Hanken Grotesk (regular + seminegrito para destaques)
+import '@fontsource/hanken-grotesk/latin-400.css'
+import '@fontsource/hanken-grotesk/latin-600.css'
 import './styles.scss'
 import App from './App.tsx'
 

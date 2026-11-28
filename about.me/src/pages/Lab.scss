@@ -76,23 +76,3 @@
     background: var(--px-bay);
   }
 }
-
-// Comparação de fontes do texto corrido
-.lab-body-font {
-  padding: 0.5rem 0 1rem;
-  border-bottom: 1px solid var(--border);
-
-  p {
-    margin: 0.25rem 0;
-  }
-
-  // A legenda continua na fonte do site, para não confundir
-  .lab-block__caption {
-    font-family: var(--font-body);
-  }
-
-  &__strong {
-    font-weight: 600;
-    font-size: 1.1rem;
-  }
-}

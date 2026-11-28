@@ -7,6 +7,7 @@ import { Archive, Bug, Code, Link, Lock, Script, Server, Shield } from 'pixelart
 // level:  cor da carta, mesma lógica das skills → green = produção, orange = lab/TCC, purple = em construção
 // icon:   arte da carta (ícones em node_modules/pixelarticons/svg/)
 // status: selo no canto da carta
+// difficulty: estrelas de dificuldade (1–5) — valores provisórios, ajustar com o Henrique
 
 export type ProjectStatus = 'em breve' | 'em construção' | 'publicado'
 export type ProjectLevel = 'green' | 'orange' | 'purple'
@@ -20,72 +21,80 @@ export type Project = {
   summary: string
   tags: string[]
   status: ProjectStatus
+  difficulty: number
 }
 
 export const PROJECTS: Project[] = [
   // TCC em primeiro: é o projeto de automação mais completo
   {
     slug: 'tcc-ansible-vs-manual',
+    difficulty: 4,
     title: 'TCC: Ansible vs deploy manual',
     kind: 'Automação · TCC',
     level: 'orange',
     icon: Script,
-    summary: 'Comparação entre deploy manual e automatizado de uma stack LAMP em 3 VMs Ubuntu 22.04, com foco em idempotência.',
-    tags: ['Ansible', 'Ubuntu', 'LAMP'],
+    summary: 'Stack LAMP com deploy manual vs. Ansible com apoio de IA, em 3 VMs Ubuntu 22.04: tempo, confiabilidade, reprodutibilidade e idempotência.',
+    tags: ['Ansible', 'Ubuntu', 'MySQL 8.0'],
     status: 'em breve',
   },
   {
     slug: 'migracao-dc-2012r2-2022',
+    difficulty: 4,
     title: 'Migração de controladores de domínio',
     kind: 'Windows Server · Produção',
     level: 'green',
     icon: Server,
-    summary: 'De Windows Server 2012 R2 para 2022: transferência dos papéis FSMO e migração do SYSVOL para DFSR.',
+    summary: 'Saída do Windows Server 2012 R2: novos DCs, transferência dos 5 papéis FSMO, SYSVOL replicado via DFSR e plano em fases até o nível funcional 2016.',
     tags: ['Windows Server', 'AD'],
     status: 'em breve',
   },
   {
-    slug: 'trust-ad-entre-florestas',
-    title: 'Trust entre florestas AD',
+    slug: 'trust-ad-entre-dominios',
+    difficulty: 5,
+    title: 'Trust AD entre domínios',
     kind: 'Active Directory · Produção',
     level: 'green',
     icon: Link,
-    summary: 'Relação de confiança bidirecional entre duas florestas Active Directory, preparada para expansão ao Azure.',
-    tags: ['AD', 'DNS'],
+    summary: 'External trust bidirecional entre dois domínios AD, com DNS via conditional forwarders e login validado nos dois sentidos. Próximo: DC réplica no Azure.',
+    tags: ['AD', 'DNS', 'Azure'],
     status: 'em breve',
   },
   {
     slug: 'backup-3-2-1-systemd',
+    difficulty: 3,
     title: 'Backup 3-2-1 com systemd',
     kind: 'Linux · Produção',
     level: 'green',
     icon: Archive,
-    summary: 'Rotinas de backup em shell agendadas com systemd timers, em transição para Ansible.',
+    summary: 'Backups 3-2-1 com scripts shell e systemd timers, com log e notificação por e-mail ao final. Em transição para Ansible.',
     tags: ['Linux', 'systemd', 'Ansible'],
     status: 'em breve',
   },
   {
     slug: 'wireguard-ansible',
-    title: 'VPN WireGuard automatizada',
-    kind: 'Redes · Lab',
-    level: 'orange',
+    difficulty: 3,
+    title: 'VPN WireGuard',
+    kind: 'Redes · Produção',
+    level: 'green',
     icon: Lock,
-    summary: 'VPN com WireGuard configurada à mão e depois convertida em playbook Ansible.',
-    tags: ['WireGuard', 'Ansible'],
+    summary: 'Servidor WireGuard funcional, diagnosticado em camadas (porta, tcpdump, handshake, UFW). Próximo: playbooks Ansible e acesso fora de banda.',
+    tags: ['WireGuard', 'UFW', 'Ansible'],
     status: 'em breve',
   },
   {
     slug: 'firewall-unifi-vs-fortigate',
-    title: 'Firewall: UniFi vs FortiGate',
-    kind: 'Segurança · Avaliação',
+    difficulty: 3,
+    title: 'Independência de firewall',
+    kind: 'Redes · Avaliação',
     level: 'green',
     icon: Shield,
-    summary: 'Avaliação de independência do firewall, comparando as duas opções com análise de custo.',
-    tags: ['Redes', 'Fortinet'],
+    summary: 'Avaliação para deixar de depender do firewall de um parceiro: VLANs próprias, monitoramento, controle e alta disponibilidade, com análise de custo.',
+    tags: ['UniFi', 'VLAN', 'Fortinet'],
     status: 'em breve',
   },
   {
     slug: 'troubleshooting-na-mao',
+    difficulty: 3,
     title: 'Troubleshooting na mão',
     kind: 'Suporte · Dia a dia',
     level: 'green',
@@ -96,6 +105,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'este-portfolio',
+    difficulty: 3,
     title: 'Este portfólio',
     kind: 'Web · CI/CD',
     level: 'purple',

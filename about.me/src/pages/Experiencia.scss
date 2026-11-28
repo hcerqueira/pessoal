@@ -36,6 +36,38 @@
     color: var(--muted);
     font-size: 0.9rem;
   }
+
+  // Detalhe extra (ex.: título do TCC)
+  &__detail {
+    margin-top: 0.15rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  // Prêmios, eventos e cursos: ícone discreto antes do período
+  &__highlight &__period {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--muted);
+  }
+
+  // Só o prêmio ganha cor (laranja): o resto fica neutro, para não poluir
+  &__highlight--award &__period {
+    color: var(--accent-warm);
+  }
+
+  &__kind-icon {
+    width: 24px; // tamanho nativo: pixels nítidos
+    height: 24px;
+    margin: -4px 0;
+  }
+
+  &__more {
+    margin: 1rem 0 0;
+    font-size: 0.9rem;
+  }
 }
 
 // Timeline vertical: linha à esquerda (o "trilho") e um LED por item
@@ -72,6 +104,9 @@
   }
 
   &__period {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     margin: 0;
     font-family: var(--font-label);
     font-size: 0.7rem;

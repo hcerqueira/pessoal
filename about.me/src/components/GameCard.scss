@@ -122,6 +122,15 @@ $card-h: 336px;
     filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c) 50%, transparent));
   }
 
+  // Linha "tipo + estrelas"
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    --stars-color: var(--c); // estrelas na cor da carta
+  }
+
   &__kind {
     font-family: var(--font-label);
     font-size: 0.68rem;

@@ -1,30 +1,29 @@
 // Janela de terminal
 
 .terminal {
-  position: relative; // referência para as scanlines
+  // Paleta própria de terminal, FIXA nos dois temas (terminal de verdade é escuro).
+  // Redefinir as variáveis aqui faz tudo dentro do terminal usar estas cores.
+  // Contraste sobre o fundo: texto 14,4:1 · secundário 6,9:1 · verde 10,7:1 · roxo 7,4:1
+  --bg: #0c100c;
+  --surface: #0c100c; // fundo do terminal: preto levemente esverdeado
+  --hover: #151b15; // barra de título
+  --border: #243024;
+  --fg: #d7e2d7;
+  --muted: #8fa08f;
+  --accent: #3ddc84;
+  --accent-cool: #b48cff;
+  --accent-warm: #f59e4c;
+
   text-align: left; // texto de terminal é sempre alinhado à esquerda
   background: var(--surface);
+  color: var(--fg);
   border: 1px solid var(--border);
   border-radius: 4px;
   overflow: hidden;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 0.92rem;
   line-height: 1.7;
-
-  // Scanlines: linhas finas de monitor CRT (só no modo pixel; bem sutis)
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 2px,
-      color-mix(in srgb, var(--fg) 4%, transparent) 2px,
-      color-mix(in srgb, var(--fg) 4%, transparent) 3px
-    );
-  }
+  box-shadow: 0 8px 24px rgb(0 0 0 / 25%); // leve sombra: a janela "flutua" sobre a página
 
   // Barra de título
   &__bar {
@@ -182,11 +181,6 @@
     background: var(--accent);
     animation: terminal-blink 1s steps(2, jump-none) infinite;
   }
-}
-
-// Modo minimalista: sem scanlines
-:root[data-mode='minimal'] .terminal::after {
-  display: none;
 }
 
 @keyframes terminal-blink {

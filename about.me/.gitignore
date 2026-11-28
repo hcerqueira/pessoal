@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Currículo original e arquivos pessoais: contêm telefone e dados que NÃO vão para o repositório público
+CV___*
+*.zip
+# Anotações privadas (dados brutos para o site; nunca publicar)
+*PRIVADO*
+*privado*
+# Pasta de dados privados (inventário real, nunca publicar)
+private/

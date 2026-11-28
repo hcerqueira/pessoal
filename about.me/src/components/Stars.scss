@@ -1,0 +1,17 @@
+// Estrelas pixel de nível: cheias na cor de destaque, vazias na cor da borda
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+
+  &__star {
+    width: 14px; // 2× a grade de 7 pixels: nítida
+    height: 14px;
+    fill: var(--border);
+
+    &--on {
+      fill: var(--stars-color, var(--accent-warm)); // dourado/laranja por padrão
+    }
+  }
+}

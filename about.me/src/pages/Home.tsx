@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 import Avatar from '../components/Avatar'
 import ContactList from '../components/ContactList'
+import { HelloWorld, Joke } from '../components/Greeting'
 import RackSprite from '../components/RackSprite'
 import Contato from './Contato'
 import Escrita from './Escrita'
@@ -34,6 +35,7 @@ function Home() {
           <Avatar />
           <RackSprite />
         </div>
+        <HelloWorld />
         <h1 className="hero__nick">hcerqueira</h1>
         <p className="hero__name">Henrique Cerqueira</p>
         <p className="hero__tagline">
@@ -41,6 +43,8 @@ function Home() {
           Infra <span className="dot dot--green" aria-hidden="true">·</span> Linux{' '}
           <span className="dot dot--orange" aria-hidden="true">·</span> Automação
         </p>
+        {/* Piada de infra que muda a cada visita */}
+        <Joke />
         {/* Contatos: só ícones; o dado aparece ao passar o mouse */}
         <div className="hero__info">
           <ContactList />

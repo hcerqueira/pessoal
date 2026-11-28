@@ -3,7 +3,7 @@
 
 // Tipografia: pixel só nos títulos e rótulos; texto corrido em sans-serif legível
 :root {
-  --font-body: system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif; // texto corrido
   --font-title: 'Pixelify Sans', var(--font-body); // nick e títulos
   --font-label: 'Silkscreen', ui-monospace, monospace; // rótulos pequenos (U1, selos)
 }
@@ -175,6 +175,49 @@ $pad-x: clamp(1.5rem, 5vw, 4rem);
 // Contatos da seção Contato: ícones centralizados na coluna
 .contact-box .contact-list {
   justify-content: center;
+}
+
+// Botão "Baixar CV" (seção Contato)
+.cv-download {
+  margin-top: 2rem;
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 2px;
+    background: var(--accent);
+    color: var(--bg) !important; // texto escuro sobre o verde (contraste 10,6:1 no tema escuro)
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.15s;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fg);
+      outline-offset: 3px;
+    }
+  }
+
+  &__icon {
+    width: 24px; // tamanho nativo: pixels nítidos
+    height: 24px;
+  }
+
+  &__meta {
+    font-weight: 400;
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-download__btn {
+    transition: none;
+  }
 }
 
 // Páginas avulsas (/lab, 404)

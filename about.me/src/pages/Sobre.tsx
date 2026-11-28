@@ -9,7 +9,7 @@ const NOW = [
 ]
 
 // Prévia dos case studies (por enquanto todos levam à seção Projetos)
-const PROJECTS = ['tcc-ansible-vs-manual/', 'migracao-dc-2012r2-2022/', 'trust-ad-entre-florestas/', 'backup-3-2-1-systemd/']
+const PROJECTS = ['tcc-ansible-vs-manual/', 'migracao-dc-2012r2-2022/', 'trust-ad-entre-dominios/', 'backup-3-2-1-systemd/']
 
 // Sobre em formato de sessão de terminal: resumo + "atalhos" para o resto do site
 function Sobre() {
@@ -28,9 +28,9 @@ function Sobre() {
         <Cmd>cat sobre.txt</Cmd>
         <Out>
           <p>
-            Cuido da infraestrutura on-premises de uma organização do terceiro setor: Active Directory e GPOs, cerca
-            de 30 VMs em 4 hosts VMware ESXi, servidores Linux, backup e monitoramento com Zabbix e Grafana. Também
-            lidero uma sub-equipe.
+            Cuido da infraestrutura de TI do IDSM, organização do terceiro setor que engloba o NEOJIBA, a FABAM e o
+            MUSIÁ: Active Directory e GPOs, cerca de 30 VMs em 4 hosts VMware ESXi, servidores Linux, backup e monitoramento
+            com Zabbix e Grafana. Também lidero uma sub-equipe.
           </p>
           <p>
             Sou de Santo Amaro, no Recôncavo Baiano, terra de Caetano e Bethânia, onde me formei técnico em

@@ -22,14 +22,20 @@ export const SKILL_TREE: SkillBranch[] = [
     label: 'em produção',
     color: 'green',
     skills: [
-      { name: 'AD / GPO', evidence: 'Uso diário. Usado na migração de DCs (2012 R2 → 2022) e no trust entre florestas.' },
+      { name: 'AD / GPO', evidence: 'Uso diário: gestão de identidade e acesso, usuários, grupos e privilégios. Base da migração de DCs e do trust entre domínios.' },
+      { name: 'Windows Server', evidence: 'Administração de Windows Server 2016, 2019 e 2022 em produção.' },
       { name: 'DNS / DHCP', evidence: 'Uso diário na infraestrutura de rede da organização.' },
       { name: 'WSUS', evidence: 'Gerenciamento de atualizações Windows em produção.' },
-      { name: 'File Server', evidence: 'Servidor de arquivos em produção.' },
-      { name: 'VMware ESXi', evidence: 'Cerca de 30 VMs em 4 hosts ESXi.' },
-      { name: 'Linux', evidence: 'Servidores Linux em produção e rotinas de backup.' },
-      { name: 'Backup (systemd)', evidence: 'Backup 3-2-1 com scripts shell e systemd timers.' },
+      { name: 'File Server / SMB', evidence: 'Servidor de arquivos e compartilhamentos em produção.' },
+      { name: 'VMware ESXi', evidence: 'Cerca de 30 VMs (Windows Server e Linux) em 4 hosts ESXi, numa estrutura multiunidades.' },
+      { name: 'Linux', evidence: 'Administração de servidores Linux em produção: serviços, SSH, systemd.' },
+      { name: 'Shell (Bash)', evidence: 'Scripts de backup e manutenção em produção, agendados com systemd.' },
+      { name: 'Backup 3-2-1', evidence: 'Backups automatizados (shell + systemd timers), com log e notificação por e-mail.' },
+      { name: 'Redes (VLAN / VPN)', evidence: 'Endereçamento, VLANs, VPN, switching, roteamento e troubleshooting em ambiente multiunidades.' },
+      { name: 'WireGuard', evidence: 'Servidor VPN funcional, com diagnóstico em camadas (tcpdump, wg show, UFW). Conversão para Ansible em andamento.' },
+      { name: 'UniFi (USG / WLAN)', evidence: 'Firewall Ubiquiti USG e redes WLAN configuradas no UniFi Controller, em produção. Base da avaliação de independência de firewall.' },
       { name: 'Zabbix / Grafana', evidence: 'Monitoramento da infraestrutura em produção.' },
+      { name: 'ITIL / LGPD', evidence: 'Boas práticas ITIL e políticas de segurança da informação e proteção de dados aplicadas no dia a dia.' },
     ],
   },
   {
@@ -38,9 +44,13 @@ export const SKILL_TREE: SkillBranch[] = [
     label: 'prática',
     color: 'orange',
     skills: [
-      { name: 'Ansible', evidence: 'TCC: deploy de stack LAMP em 3 VMs Ubuntu 22.04. Também usado na VPN WireGuard.' },
-      { name: 'WireGuard', evidence: 'VPN montada em lab e depois convertida em playbook Ansible.' },
-      { name: 'iptables / UFW', evidence: 'Regras de firewall em lab.' },
+      { name: 'Ansible', evidence: 'TCC: roles de LAMP, firewall, usuário deployer e MySQL 8.0 em 3 VMs Ubuntu 22.04 (1 controlador + 2 nós). Em andamento: converter o WireGuard e o backup para playbooks.' },
+      { name: 'Python', evidence: 'Automação de tarefas administrativas.' },
+      { name: 'iptables / UFW', evidence: 'Firewall em servidores Linux.' },
+      { name: 'LAMP / Nginx', evidence: 'Apache, MySQL e PHP no TCC; Nginx como servidor web.' },
+      { name: 'Bancos de dados', evidence: 'MySQL, PostgreSQL e SQL Server: instalação, backups, restauração e usuários.' },
+      { name: 'Hyper-V / Proxmox', evidence: 'Criação e administração de VMs, snapshots e armazenamento.' },
+      { name: 'Veeam Backup', evidence: 'Contato inicial.' },
     ],
   },
   {
@@ -50,11 +60,28 @@ export const SKILL_TREE: SkillBranch[] = [
     color: 'purple',
     skills: [
       { name: 'Terraform', evidence: 'Em estudo: infraestrutura como código.' },
+      { name: 'Azure', evidence: 'Em estudo. Plano: estender o Active Directory para o Azure.' },
       { name: 'Docker', evidence: 'Em estudo: containers.' },
       { name: 'Kubernetes', evidence: 'Em estudo: orquestração de containers.' },
-      { name: 'Azure', evidence: 'Em estudo. Plano: estender o Active Directory para o Azure.' },
       { name: 'GCP', evidence: 'Em estudo.' },
       { name: 'n8n', evidence: 'Em estudo: automação de fluxos.' },
     ],
   },
 ]
+
+// Habilidades interpessoais (fora da árvore: não são uma "progressão", valem em todos os ramos).
+// Fonte: bloco "Competências" do currículo + fatos da trajetória.
+export const SOFT_SKILLS: Skill[] = [
+  { name: 'Liderança', evidence: 'Lidero uma sub-equipe e iniciativas de evolução da infraestrutura, como a redundância entre controladores de domínio.' },
+  { name: 'Comunicação', evidence: 'Palestrante em três edições da SNCT e no Seminário de Jogos Eletrônicos; suporte diário a usuários de todas as áreas.' },
+  { name: 'Resolução de problemas', evidence: 'Suporte de alta complexidade e incidentes críticos, com diagnóstico em camadas (ex.: VPN WireGuard).' },
+  { name: 'Documentação técnica', evidence: 'Inventário da infraestrutura, convenção de nomes de servidores e planos de migração em fases.' },
+  { name: 'Trabalho em equipe', evidence: 'Atuação conjunta com a equipe de TI em uma estrutura multiunidades.' },
+  { name: 'Melhoria contínua', evidence: 'Padronizei backups e manutenção com automação, reduzindo trabalho manual e aumentando a rastreabilidade.' },
+]
+
+// Fora da árvore (para não poluir), mas no currículo: aparecem numa linha discreta abaixo da legenda
+export const ALSO_USE = {
+  tools: ['Git / GitHub', 'Microsoft 365 Admin', 'Google Workspace Admin', 'CFTV (D-Guard)', 'VS Code', 'PuTTY', 'Remmina'],
+  languages: ['Java', 'C#', '.NET', 'HTML', 'SQL', 'YAML', 'Next.js'],
+}

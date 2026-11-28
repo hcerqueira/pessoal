@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import Badge, { type BadgeColor } from './Badge'
+import Stars from './Stars'
 import type { Project, ProjectStatus } from '../data/projects'
 import './GameCard.scss'
 
@@ -48,7 +49,11 @@ function GameCard({ project, number, total, style }: GameCardProps) {
             <Icon className="game-card__icon" aria-hidden="true" />
           </span>
 
-          <span className="game-card__kind">{project.kind}</span>
+          <span className="game-card__meta">
+            <span className="game-card__kind">{project.kind}</span>
+            {/* Estrelas de dificuldade, na cor da carta */}
+            <Stars value={project.difficulty} label="Dificuldade" />
+          </span>
           <span className="game-card__title">{project.title}</span>
           <span className="game-card__hint" aria-hidden="true">
             ↻ clique para virar

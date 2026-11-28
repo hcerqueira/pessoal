@@ -1,0 +1,49 @@
+// Saudação e piada do Início: discretas, em fonte de terminal
+
+.hello-world {
+  margin: 0 0 0.5rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.95rem;
+  color: var(--muted);
+
+  &__prompt {
+    color: var(--accent);
+  }
+}
+
+.joke {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted);
+
+  &__next {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 1rem;
+    font-style: normal;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--hover);
+      color: var(--accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+  }
+}

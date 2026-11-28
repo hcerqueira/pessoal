@@ -31,18 +31,6 @@
       height: 64px;
       object-fit: contain;
     }
-
-    // Sem imagem: moldura tracejada + escudo pixel
-    &--empty {
-      border: 1px dashed var(--border);
-      border-radius: 2px;
-      color: var(--accent-warm);
-
-      svg {
-        width: 32px; // 2× o tamanho nativo: pixels continuam nítidos
-        height: 32px;
-      }
-    }
   }
 
   &__info {
@@ -64,5 +52,53 @@
 
   &__verify {
     font-size: 0.8rem;
+  }
+}
+
+// ── Emblema pixel (quando não há imagem oficial) ─────────────
+// Cores dos emissores (iguais nos dois temas; texto da faixa escuro para ter contraste)
+.emblem {
+  --brand: #ee3124; // vermelho Fortinet
+
+  &--cisco {
+    --brand: #049fd9; // azul Cisco
+  }
+
+  position: relative;
+  width: 72px; // um pouco maior que o slot de imagem: cabe o ícone 2× + a faixa
+  height: 72px;
+  margin: 3px; // espaço para a moldura (sombra) não encostar no card
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--brand) 14%, var(--surface));
+  // Moldura pixel: 4 sombras de 3px deixam os cantos "vazados"
+  box-shadow:
+    0 -3px 0 0 var(--brand),
+    0 3px 0 0 var(--brand),
+    -3px 0 0 0 var(--brand),
+    3px 0 0 0 var(--brand);
+
+  &__icon {
+    width: 48px; // 2× o tamanho nativo (24px): pixels nítidos
+    height: 48px;
+    margin-top: -12px; // sobe um pouco para não ficar atrás da faixa
+    color: var(--brand);
+  }
+
+  // Faixa com o código, presa na base do emblema
+  &__code {
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    padding: 1px 0;
+    background: var(--brand);
+    color: #0f1115; // escuro sobre a cor do emissor: 4,6:1 (Fortinet) e 6,3:1 (Cisco)
+    font-family: var(--font-label);
+    font-size: 0.6rem;
+    text-align: center;
+    line-height: 1.4;
   }
 }

@@ -1,8 +1,8 @@
 import { BookOpen, Headphone, Mic, Trophy } from 'pixelarticons/react'
 import CertCard from '../components/CertCard'
 import Section from '../components/Section'
-import Stars from '../components/Stars'
-import { CERTIFICATES_URL, CERTIFICATIONS, EDUCATION, HIGHLIGHTS, JOBS, LANGUAGES, type HighlightKind } from '../data/experience'
+import XpBar from '../components/XpBar'
+import { CERTIFICATES_URL, CERTIFICATIONS, EDUCATION, HIGHLIGHTS, LANGUAGES, type HighlightKind } from '../data/experience'
 import './Experiencia.scss'
 
 // Ícone e texto (para leitor de tela) de cada tipo de destaque
@@ -13,28 +13,13 @@ const KIND = {
   course: { icon: BookOpen, text: 'cursos' },
 } satisfies Record<HighlightKind, { icon: typeof Trophy; text: string }>
 
-// Experiência: timeline enxuta + formação, idiomas, certificações, prêmios e eventos
+// Experiência: barra de XP da carreira + formação, idiomas, certificações, prêmios e eventos
 function Experiencia() {
   return (
     <Section id="experiencia" title="Experiência">
       <div className="xp">
-        {/* Timeline: cada item é uma "unidade" com LED; o emprego atual tem o LED verde aceso */}
-        <ol className="timeline">
-          {JOBS.map((job) => (
-            <li key={`${job.period}-${job.role}`} className={`timeline__item${job.current ? ' timeline__item--current' : ''}`}>
-              <span className="timeline__led" aria-hidden="true" />
-              <p className="timeline__period">
-                {job.period}
-                {job.current && <span className="visually-hidden"> (emprego atual)</span>}
-                {/* Estrelas: nível de responsabilidade (mostra a evolução) */}
-                <Stars value={job.level} label="Nível de responsabilidade" />
-              </p>
-              <h3 className="timeline__role">{job.role}</h3>
-              <p className="timeline__org">{job.org}</p>
-              <p className="timeline__desc">{job.description}</p>
-            </li>
-          ))}
-        </ol>
+        {/* Carreira como barra de XP: cada cargo é um nível */}
+        <XpBar />
 
         <div className="xp__grid">
           <div>

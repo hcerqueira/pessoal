@@ -70,6 +70,13 @@ export const JOBS: Job[] = [
   },
 ]
 
+// Próximo nível da barra de XP (bloco trancado no fim): o objetivo de carreira
+export const NEXT_LEVEL = {
+  title: 'Cloud / DevOps',
+  description:
+    'Próximo nível: infraestrutura como código e cloud. Estudando Terraform, Docker e Kubernetes; o primeiro DC no Azure já está rodando.',
+}
+
 export type Education = { period: string; title: string; org: string; detail?: string }
 
 export const EDUCATION: Education[] = [
